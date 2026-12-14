@@ -12,9 +12,9 @@ This page is continuously updated. If a project you are using is missing, please
 * **Full nodes:** [Juno](https://www.nethermind.io/juno), [Madara](https://github.com/madara-alliance/madara), and [Pathfinder](https://docs.swmansion.com/pathfinder)
 
 * **RPC providers:**
-[Alchemy](http://www.alchemy.com/starknet),
+[Alchemy](https://www.alchemy.com/starknet),
 [All That Node](https://www.allthatnode.com/starknet.dsrv),
-[BlockPI](http://blockpi.io/starknet),
+[BlockPI](https://blockpi.io/),
 [Chainstack](https://chainstack.com/build-better-with-starknet/),
 [dRPC](https://drpc.org/chainlist/starknet),
 [Dwellir](https://www.dwellir.com/),
@@ -37,6 +37,16 @@ For version support:
 * In Alchemy, see [docs.alchemy.com/reference/starknet-api-faq](https://docs.alchemy.com/reference/starknet-api-faq#what-versions-of-starknet-api-are-supported)
 * In Chainstack, see [docs.chainstack.com/reference/getting-started-starknet](https://docs.chainstack.com/reference/getting-started-starknet#starknet-json-rpc-version-endpoints)
 * In QuickNode, see [quicknode.com/docs/starknet](https://www.quicknode.com/docs/starknet#supporting-multiple-versions)
+
+To verify an endpoint's JSON-RPC spec version before configuring an integration, query `starknet_specVersion`:
+
+```bash
+curl -s -X POST https://starknet.api.onfinality.io/public \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"starknet_specVersion","params":[]}'
+```
+
+You can also compare additional Starknet RPC providers in the [Chain.Love Starknet API directory](https://starknet.chain.love/toolbox/apis) and confirm JSON-RPC version support and rate limits in each provider's documentation.
 
 For complete information on the Starknet JSON-RPC API, see [`starknet_api_openrpc.json`](https://github.com/starkware-libs/starknet-specs/blob/master/api/starknet_api_openrpc.json).
 </Note>
